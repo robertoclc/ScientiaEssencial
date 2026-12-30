@@ -45,10 +45,10 @@ import { livros } from "../data/livros";
                     data-search={`${livro.title} ${livro.description}`.toLowerCase()}
                 >
                     <div class="card-imagem-container">
-                        <img 
-                            src={livro.imagem} 
-                            alt={`Capa do livro ${livro.title}`} 
-                            class="capa-livro" 
+                        <img
+                            src={livro.imagem}
+                            alt={`Capa do livro ${livro.title}`}
+                            class="capa-livro"
                             loading="lazy"
                         />
                     </div>
@@ -84,55 +84,55 @@ import { livros } from "../data/livros";
             Nenhum livro encontrado para essa pesquisa.
         </p>
     </main>
-</Layout>
 
-<script>
-    const busca = document.querySelector<HTMLInputElement>("#busca-livros");
-    const cards = document.querySelectorAll<HTMLElement>(".livro-card");
-    const semResultados =
-        document.querySelector<HTMLElement>("#sem-resultados");
+    <script>
+        const busca = document.querySelector<HTMLInputElement>("#busca-livros");
+        const cards = document.querySelectorAll<HTMLElement>(".livro-card");
+        const semResultados =
+            document.querySelector<HTMLElement>("#sem-resultados");
 
-    const parametros = new URLSearchParams(window.location.search);
-    const categoria = parametros.get("categoria");
+        const parametros = new URLSearchParams(window.location.search);
+        const categoria = parametros.get("categoria");
 
-    function normalizarTexto(texto: string) {
-        return texto
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase();
-    }
-
-    function filtrarLivros() {
-        const termo = normalizarTexto(busca?.value.trim() ?? "");
-        let encontrados = 0;
-
-        cards.forEach((card) => {
-            const texto = normalizarTexto(card.dataset.search ?? "");
-            const categoriaLivro = card.dataset.category ?? "";
-
-            const correspondeCategoria =
-                !categoria || categoriaLivro === categoria;
-
-            const correspondeBusca = texto.includes(termo);
-
-            const mostrar = correspondeCategoria && correspondeBusca;
-
-            card.hidden = !mostrar;
-
-            if (mostrar) {
-                encontrados++;
-            }
-        });
-
-        if (semResultados) {
-            semResultados.hidden = encontrados > 0;
+        function normalizarTexto(texto: string) {
+            return texto
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase();
         }
-    }
 
-    busca?.addEventListener("input", filtrarLivros);
+        function filtrarLivros() {
+            const termo = normalizarTexto(busca?.value.trim() ?? "");
+            let encontrados = 0;
 
-    filtrarLivros();
-</script>
+            cards.forEach((card) => {
+                const texto = normalizarTexto(card.dataset.search ?? "");
+                const categoriaLivro = card.dataset.category ?? "";
+
+                const correspondeCategoria =
+                    !categoria || categoriaLivro === categoria;
+
+                const correspondeBusca = texto.includes(termo);
+
+                const mostrar = correspondeCategoria && correspondeBusca;
+
+                card.hidden = !mostrar;
+
+                if (mostrar) {
+                    encontrados++;
+                }
+            });
+
+            if (semResultados) {
+                semResultados.hidden = encontrados > 0;
+            }
+        }
+
+        busca?.addEventListener("input", filtrarLivros);
+
+        filtrarLivros();
+    </script>
+</Layout>
 
 <style>
     .livros-page {
